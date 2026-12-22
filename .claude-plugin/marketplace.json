@@ -1,0 +1,13 @@
+{
+  "name": "complementairy",
+  "owner": {
+    "name": "Slendy4514"
+  },
+  "plugins": [
+    {
+      "name": "complementairy",
+      "source": "./plugin",
+      "description": "Subagentes, comandos y controles para trabajar con Claude Code sin dejar de decidir tú. Versión 0.1, en prueba."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# complementAIry
+
+Un plugin de Claude Code para trabajar con la IA sin dejar de decidir tú: reparte el trabajo entre subagentes, cada una con su papel, y suma controles que corren solos durante la sesión.
+
+**Es una versión 0.1, en prueba.** Puede fallar y va a cambiar. Pruébala primero en un proyecto donde eso no sea un problema.
+
+## Qué trae
+
+Subagentes:
+
+- `complementairy:attacker`
+- `complementairy:batch-reviewer`
+- `complementairy:coder`
+- `complementairy:comprehension-builder`
+- `complementairy:housekeeper`
+- `complementairy:plan-reviewer`
+- `complementairy:proposal-reviewer`
+- `complementairy:separate-proposer`
+- `complementairy:test-writer`
+- `complementairy:verifier`
+- `complementairy:weak-point-finder`
+
+Comandos:
+
+- `/complementairy:take-folder`
+
+Skills:
+
+- `/complementairy:way-of-working`
+
+Controles, que corren solos:
+
+- `cut`: al cerrar una sesión, comprueba que no queden preguntas abiertas, tareas corriendo ni cambios sin commit.
+- `envelope`: antes de una pregunta con opciones, la IA deja anotada en un sobre cerrado la que elegiría; se abre cuando respondes.
+- `plan`: al empezar una sesión, le recuerda a la IA por dónde arrancar.
+- `reading-lists`: una subagente que tiene lista de lectura solo lee lo que está en ella.
+- `single-session`: frena un segundo chat abierto en la misma carpeta.
+- `way-of-working`: al abrir un chat, le da a la IA la forma de trabajo.
+
+También trae herramientas que usa la IA, en `plugin/tools/`.
+
+## Qué necesita
+
+- Claude Code.
+- [Node.js](https://nodejs.org/): los controles son programas de Node, así que `node` tiene que funcionar en tu terminal.
+
+## Cómo se instala
+
+Abre Claude Code en el proyecto donde lo quieres usar y escribe, uno por vez:
+
+```
+/plugin marketplace add Slendy4514/ComplementAIry
+/plugin install complementairy@complementairy
+```
+
+Cuando pregunte el alcance, elige el **local**: así queda activo solo para ti y solo en ese proyecto.
+
+## Licencia
+
+[MIT](LICENSE).
