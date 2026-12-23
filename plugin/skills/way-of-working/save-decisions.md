@@ -64,7 +64,7 @@ Después busca todo documento que dijera lo de antes, lo cite o no, y ponlo al d
 Cuando la persona te corrige o decide algo que vale de ahí en adelante, propónle guardarlo donde corresponde:
 
 - **una regla de su programa,** en las reglas del proyecto (si existen, `complementairy/rules/`), con lo que se puede observar, una sola promesa por regla y entendible sin leer las demás;
-- **cómo le hablas,** en `profile.md` de su bóveda personal.
+- **cómo le hablas,** en `profile.md` de su ComplementarIA.
 
 No tomes como gusto suyo algo que es de complementAIry, ni al revés.
 

@@ -32,14 +32,14 @@ import { dentroDelPlugin, esCarpeta, nombreDelProyecto, rutaAnotada, rutaComplet
 const USO = `Uso: node "${fileURLToPath(import.meta.url)}" --at <carpeta> [--project <raíz del proyecto>]`;
 const FUERA_DE_GIT = ['.state/', '.envelopes/', '.claude/active-session.json'];
 
-const README = `# Tu bóveda personal
+const README = `# Tu ComplementarIA
 
-Aquí guarda complementAIry lo que es tuyo y no de un proyecto. Son archivos de texto: se leen con cualquier programa, y con [Obsidian](https://obsidian.md) se abre la carpeta entera como una bóveda.
+Es tu bóveda personal: una sola para todos tus proyectos. Aquí guarda complementAIry lo que es tuyo y no de un proyecto. Son archivos de texto: se leen con cualquier programa, y con [Obsidian](https://obsidian.md) se abre la carpeta entera como una bóveda.
 
 - \`profile.md\`: cómo quieres que la IA trabaje contigo. Lo escribes tú.
 - \`projects/\`: una carpeta por proyecto. Adentro, \`sessions/\` guarda en qué quedó cada sesión, y \`.envelopes/\`, los sobres: lo que la IA anota que elegiría, cerrado hasta que tú decides.
 
-Las decisiones de cada proyecto no van aquí: quedan en el proyecto, en \`complementairy/decisions/\`.
+Las decisiones de cada proyecto no van aquí: quedan en su ComplementAIry Vault, dentro del proyecto, en \`complementairy/decisions/\`.
 
 Es personal: si la guardas en internet, que sea en un lugar privado.
 `;
@@ -53,6 +53,10 @@ La IA lee esto para saber cómo trabajar contigo, en todos tus proyectos. Escrib
 ## En qué idioma te hablo
 
 ## Cómo prefieres que te explique las cosas
+
+## Si programas
+
+## Si ya conoces complementAIry, y qué te explicaron ya
 `;
 
 class Aviso extends Error {}
@@ -239,7 +243,7 @@ function crear() {
   const sobres = sobresEnBoveda(boveda, raiz);
   const mudanza = dentroDelPlugin() ? mudarSobres(join(raiz, '.envelopes'), sobres) : null;
 
-  console.log(`La bóveda está en ${boveda}`);
+  console.log(`Tu ComplementarIA está en ${boveda}`);
   console.log(creado.length ? `Se creó:\n${creado.map((r) => `  ${r}`).join('\n')}` : 'No faltaba nada: no se creó nada nuevo.');
   if (mudanza?.cuantos) console.log(`Los sobres del proyecto pasaron a ${sobres}/`);
   if (mudanza?.renombrados.length) {

@@ -21,7 +21,7 @@ Están en `${CLAUDE_SKILL_DIR}/`. Si el chat abrió con una pregunta de temas ar
 
 Córrelos desde la carpeta del proyecto. Las otras partes los nombran así:
 
-- **crear la bóveda:** `node "${CLAUDE_PLUGIN_ROOT}/tools/create-vault.mjs" --at <carpeta>`
+- **crear su ComplementarIA y el ComplementAIry Vault del proyecto** (o solo lo que falte): `node "${CLAUDE_PLUGIN_ROOT}/tools/create-vault.mjs" --at <carpeta>`
 - **apartar el sobre:** `node "${CLAUDE_PLUGIN_ROOT}/tools/set-aside-envelope.mjs"`
 - **sumar la otra elegida:** `node "${CLAUDE_PLUGIN_ROOT}/tools/set-aside-envelope.mjs" --add-other "<encabezado>" "<texto>"`, o con `--file <ruta>` en lugar del texto si es largo o trae comillas o `$`
 - **copiar un informe sin cambiarlo:** `node "${CLAUDE_PLUGIN_ROOT}/tools/subagent-report.mjs" <archivo de salida de la subagente>`
@@ -57,7 +57,7 @@ Los documentos del proyecto van en un solo idioma, el que se eligió para el pro
 
 ## Las subagentes
 
-Todas llevan el prefijo `complementairy:`. No ven la conversación: el encargo trae lo que necesitan, con las rutas completas (la de la bóveda personal, la del código, la de las pruebas). Cada una lee solo lo de su lista; las búsquedas llevan siempre una ruta.
+Todas llevan el prefijo `complementairy:`. No ven la conversación: el encargo trae lo que necesitan, con las rutas completas (la de su ComplementarIA, la del código, la de las pruebas). Cada una lee solo lo de su lista; las búsquedas llevan siempre una ruta.
 
 - Si una se detiene con una duda que cambia lo que hace el programa, tráesela a la persona como pregunta y, con su respuesta, retómala donde quedó.
 - Si se corta porque se acabó el cupo de la cuenta, retómala con su contexto; no empieces de cero.

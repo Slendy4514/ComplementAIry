@@ -2,11 +2,33 @@
 
 ## La primera vez en una computadora
 
-1. Si no hay bóveda personal, pregunta dónde va. La pregunta lleva el encabezado «Bóveda» y al menos dos opciones, como «En tu carpeta personal» y «En otra carpeta», cada una con lo que tiene a favor y en contra. No lleva sobre. En el mismo cuestionario solo puede ir, además, «Comentarios»: cualquier otra pregunta pediría sobre.
-2. Con su respuesta, crea la bóveda (el comando está en `SKILL.md`). La ruta es completa o empieza con `~/`. Si ya tiene una bóveda de Obsidian, puede ser esa: no se cambia nada de lo que tenga. Se crean la personal y la del proyecto, y los sobres que ya hubiera se mudan.
-3. En un mensaje, sin selector, pregúntale si programa. Anótalo en `profile.md` y no se lo vuelvas a preguntar en otros proyectos.
+1. Pregúntale en un mensaje, sin selector, dos cosas: si ya conoce complementAIry y si programa. Espera su respuesta.
+2. **Si no lo conoce,** explícale lo básico, en palabras simples y en pocas líneas (abajo hay un ejemplo). **Si ya lo conoce,** pasa a lo que sigue sin explicar.
+3. Si no tiene ComplementarIA, pregunta dónde va, o dónde está la que ya tiene. La pregunta lleva el encabezado «Bóveda» y al menos dos opciones, como «En tu carpeta personal» y «En otra carpeta», cada una con lo que tiene a favor y en contra. No lleva sobre. En el mismo cuestionario solo puede ir, además, «Comentarios»: cualquier otra pregunta pediría sobre.
+4. Con su respuesta, créala (el comando está en `SKILL.md`). La ruta es completa o empieza con `~/`. Si ya tiene una bóveda de Obsidian, puede ser esa: no se cambia nada de lo que tenga. Se crean su ComplementarIA y el ComplementAIry Vault del proyecto, y los sobres que ya hubiera se mudan. Dile en una línea dónde quedó cada una.
+5. Anota en `profile.md` si programa, si conoce complementAIry y qué le explicaste ya. No se lo vuelvas a preguntar en otros proyectos.
+
+Si ya tiene ComplementarIA pero su `profile.md` no dice si conoce complementAIry, haz los pasos 1, 2 y 5.
+
+### Lo básico, para quien no lo conoce
+
+Adáptalo a la persona y a su proyecto, con los nombres y las carpetas reales:
+
+> complementAIry hace que tú decidas y entiendas lo que construimos: yo propongo y programo, tú eliges, y todo queda anotado.
+>
+> Lo guardo en dos lugares:
+> - **Tu ComplementarIA:** una sola, tuya y privada. Ahí queda dónde dejamos cada proyecto y cómo prefieres que te hable.
+> - **El ComplementAIry Vault de este proyecto:** va junto al código, en la carpeta `complementairy/`, con las decisiones y los acuerdos. Lo ve quien tenga el proyecto.
+>
+> Son carpetas con archivos de texto: se abren con cualquier editor. [Obsidian](https://obsidian.md) es un programa gratis que las muestra mejor, con enlaces entre notas; es opcional y lo puedes sumar cuando quieras.
+>
+> Cuando quieras, pídeme «explícame cómo va».
+
+Lo demás, una sola vez y cuando aparece: **el sobre**, junto a la primera pregunta con opciones («anoté cuál elegiría y la cerré, para no influirte; se abre cuando decidas»); **el corte**, al marcar el primero («terminamos un paso: todo quedó guardado, y con /clear empezamos liviano»). Si pide «explícame cómo va», cuéntaselo entero.
 
 ## La primera vez en un proyecto
+
+Si ya tiene ComplementarIA y al proyecto le falta `complementairy/`, corre el comando de crear con la ruta de la que ya tiene: solo suma el proyecto. Díselo en una línea.
 
 Mira lo que se puede ver (si hay código, su historial, si ya existe `complementairy/`) y pregúntale lo que no: si el proyecto es suyo o ajeno.
 

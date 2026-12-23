@@ -55,6 +55,17 @@ Abre Claude Code en el proyecto donde lo quieres usar y escribe, uno por vez:
 
 Cuando pregunte el alcance, elige el **local**: así queda activo solo para ti y solo en ese proyecto.
 
+## Cómo se actualiza
+
+En el chat, escribe `/plugin`, ve a la pestaña **Marketplaces**, elige `complementairy` y después **Update marketplace**. Para que lo nuevo se cargue, escribe `/reload-plugins` o abre un chat nuevo.
+
+O en la terminal, desde la carpeta del proyecto:
+
+```
+claude plugin marketplace update complementairy
+claude plugin update complementairy@complementairy
+```
+
 ## Licencia
 
 [MIT](LICENSE).

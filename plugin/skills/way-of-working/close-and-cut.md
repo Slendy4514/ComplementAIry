@@ -7,7 +7,7 @@ El corte termina un chat en un punto limpio, para que el siguiente empiece desde
 1. **Avisa tus decisiones,** también las chicas, y que la persona las confirme (ver `ask-and-decide.md`).
 2. **Preguntas abiertas:** cada una se responde o se retira. La cola no cuenta: pasa al chat siguiente.
 3. **Subagentes y tareas en segundo plano:** espera el informe de cada una y guárdalo. Cada duda que traiga queda respondida o en la cola.
-4. **Escribe tú, en la bóveda personal,** el registro de la sesión, el handoff y la pregunta de temas del chat siguiente. No se los encargues a una subagente.
+4. **Escribe tú, en su ComplementarIA,** el registro de la sesión, el handoff y la pregunta de temas del chat siguiente. No se los encargues a una subagente.
 5. **Commit** de todo lo del proyecto. El control no marca el corte si git muestra algún cambio, también archivos nuevos sin guardar. Si no son tuyos, pregúntale a la persona qué hacer.
 6. **Cierra tu mensaje** con lo logrado, los archivos tocados y, como última línea, sola y sin formato:
 

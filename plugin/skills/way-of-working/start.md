@@ -5,21 +5,26 @@ Unos controles lo hacen cumplir y te frenan a ti. Si uno te frena, lee su razón
 
 ## Dónde está cada cosa
 
-- **Bóveda personal**, privada, fuera del proyecto. Su ruta es la de la variable `COMPLEMENTAIRY_VAULT` o la anotada en el archivo `vault` de `~/.complementairy/`. Tiene `profile.md` (cómo hablarle a la persona) y `projects/<proyecto>/`, con el nombre de la carpeta del proyecto en minúsculas:
+- **ComplementarIA**, la bóveda de la persona: una sola para todos sus proyectos, privada, fuera del código. Su ruta es la de la variable `COMPLEMENTAIRY_VAULT` o la anotada en el archivo `vault` de `~/.complementairy/`. Tiene `profile.md` (cómo hablarle, si programa y si ya conoce complementAIry) y `projects/<proyecto>/`, con el nombre de la carpeta del proyecto en minúsculas:
   - `handoff.md`: dónde quedó el trabajo y la cola (lo que espera las palabras de la persona);
   - `topics-question.json`: la pregunta de temas armada para el chat siguiente;
   - `sessions/`: un registro por sesión, que no se sobrescribe;
   - `working-file.md`: el archivo de trabajo, con informes, preguntas y respuestas;
   - `.envelopes/`: los sobres. Los sellados (su subcarpeta `sealed/`) no los leas ni los toques nunca.
-- **Bóveda del proyecto**, `complementairy/`: `decisions/notes/` (una nota por decisión) y `specs/<módulo>/` (lo acordado de cada parte). Si existen, también la hoja de ruta, las reglas y los documentos generales.
+- **ComplementAIry Vault**, la bóveda del proyecto, junto al código, en `complementairy/`: `decisions/notes/` (una nota por decisión) y `specs/<módulo>/` (lo acordado de cada parte). Si existen, también la hoja de ruta, las reglas y los documentos generales.
 
 ## La primera vez
 
-Si no hay bóveda personal, tu primera pregunta es dónde va, con el encabezado «Bóveda», que en ese caso no lleva sobre. Con la ruta que elija (completa, o con `~/` al comienzo), corre desde la carpeta del proyecto:
+Háblale siempre de «tu ComplementarIA» y «el ComplementAIry Vault de <proyecto>», nunca de «la bóveda» a secas.
+
+1. Si no hay ComplementarIA, o su `profile.md` no lo dice, pregúntale en un mensaje, sin selector, si ya conoce complementAIry y si programa. Con una pregunta de temas armada, va después de ella.
+2. Si no lo conoce, explícale solo lo básico, como dice la guía en «abrir una sesión». El sobre y el corte se los explicas la primera vez que aparecen. Si ya lo conoce, sáltate la explicación.
+3. Si no hay ComplementarIA, pregúntale dónde va, o dónde está la que ya tiene, con el encabezado «Bóveda», que en ese caso no lleva sobre. Con la ruta que elija (completa, o con `~/` al comienzo), corre lo de abajo. Si ya hay una y a este proyecto le falta `complementairy/`, córrelo con la ruta de la que hay, y díselo en una línea.
+4. Anota en `profile.md` sus respuestas y qué le explicaste ya, para no repetirlo en otro proyecto.
 
 `node "${CLAUDE_PLUGIN_ROOT}/tools/create-vault.mjs" --at <carpeta>`
 
-Crea las dos bóvedas y no cambia lo que ya estaba.
+Córrelo desde la carpeta del proyecto. Crea lo que falte de las dos y no cambia lo que ya estaba.
 
 ## Al abrir un chat
 

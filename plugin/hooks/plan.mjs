@@ -173,11 +173,13 @@ const pasoUnoSinArmada = (raiz) =>
 
 // Dentro del plugin, la primera vez no hay bóveda: antes que nada se le pregunta a la persona dónde la quiere.
 const pasoBoveda = (raiz) =>
-  'Antes de todo lo demás, la bóveda: la persona todavía no tiene una. Es una carpeta suya, fuera del proyecto, donde complementAIry guarda en qué quedó cada sesión, sus palabras y los sobres. ' +
-  'Explícaselo en palabras simples y pregúntale dónde la quiere, con AskUserQuestion, en una pregunta con el encabezado «Bóveda», sin otras decisiones en el mismo cuestionario; esa pregunta no lleva sobre. ' +
+  'Antes de todo lo demás, el comienzo: la persona todavía no tiene su ComplementarIA, su bóveda personal: una carpeta suya, fuera del proyecto, donde complementAIry guarda en qué quedó cada sesión, sus palabras y los sobres. ' +
+  'Primero pregúntale, en un mensaje sin selector, si ya conoce complementAIry y si programa, y espera su respuesta. ' +
+  'Si no lo conoce, explícale en palabras simples qué es, qué son su ComplementarIA y el ComplementAIry Vault del proyecto (la carpeta complementairy/, con sus decisiones) y que Obsidian es opcional; si ya lo conoce, no se lo expliques. ' +
+  'Después pregúntale dónde quiere su ComplementarIA, o dónde está si ya tiene una, con AskUserQuestion, en una pregunta con el encabezado «Bóveda», sin otras decisiones en el mismo cuestionario; esa pregunta no lleva sobre. ' +
   'Cada opción es una carpeta, con su ruta completa o con ~/. Si ya tiene una bóveda, sirve esa: lo que haya en ella no se cambia. Cuando responda, corre:\n' +
   `node "${herramienta('create-vault.mjs')}" --at "<la carpeta que eligió>"${raiz ? ` --project "${raiz}"` : ''}\n` +
-  'Cuéntale en una línea dónde quedó, y después sigue con esto, donde la pregunta de la bóveda no cuenta como la de temas:';
+  'Cuéntale en una línea dónde quedó, anota en su profile.md lo que respondió y qué le explicaste, y después sigue con esto, donde la pregunta de la bóveda no cuenta como la de temas:';
 
 // Los pasos cuando no hay pregunta armada.
 const pasosSinArmada = (raiz) => [
