@@ -8,6 +8,18 @@ Esto es para ti, la IA, cuando un aviso dice que este proyecto se usó con una v
 4. **Pregúntale antes de tocar algo,** en el selector, con «Verlo después» y «Explicar mejor»; responde en «Other». Si no hay nada que cambiar, no preguntes.
 5. **Al terminar, corre el comando que trae el aviso:** anota que el proyecto ya está al día. Córrelo también si no había nada que cambiar o si no quiere cambios. Si lo deja para después, no lo corras: el aviso vuelve en el chat siguiente.
 
+## 0.1.3
+
+**Para el proyecto:**
+
+- Nada que cambiar. Ninguna carpeta cambia de lugar en esta versión.
+
+**Para la persona, cuéntale:**
+
+- Una vez al día, complementAIry mira en GitHub si salió una versión nueva y, si la hay, se lo dices. No instala nada, y se puede apagar.
+- Para reportar un problema sin cuenta de GitHub hay un formulario web: le das el texto y el enlace, y ella lo revisa y lo envía.
+- Cuando un archivo de código pasa sus pruebas y la revisión, otra IA escribe al lado, en palabras simples, qué hace: para qué sirve, cuándo corre, qué toca, qué pasa si se borra y los pasos de cada función.
+
 ## 0.1.2
 
 **Para el proyecto:**

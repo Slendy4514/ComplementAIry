@@ -37,6 +37,8 @@ Cada uno en segundo plano, uno por pieza o por la parte de ella que ya está dec
 | Cuarto | `complementairy:attacker` | Escribe pruebas que intentan romperla | El código |
 | Quinto | `complementairy:verifier` | Compara lo construido con lo acordado, punto por punto | La lista de puntos débiles |
 
+**Al final, el pseudocódigo.** Cuando la pieza pasa la revisión, `complementairy:pseudocode-writer` lee cada archivo de código nuevo o cambiado y escribe en palabras simples lo que hace. Va junto a la spec de su módulo, en `complementairy/specs/<módulo>/<archivo>.pseudo.md`, y en el mismo commit que el código o en el siguiente. El encargo dice qué partes cambiaron. Si avisa que el texto dice algo que el código no hace, puede ser un pedido de la persona: pregúntale antes de cambiar el texto o el código. Si encuentra algo que parece un error, vuelve a `complementairy:coder`. En la vía rápida, si cambió código que ya tiene pseudocódigo, también se pone al día.
+
 Lo que te toca a ti:
 
 - **No le cuentes a una lo que no debe ver.** A `coder` no le expliques las pruebas; a `test-writer` y a `attacker`, no les digas cómo está hecho el código.
