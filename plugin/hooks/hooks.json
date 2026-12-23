@@ -87,6 +87,11 @@
           },
           {
             "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-going.mjs\" prompt",
+            "timeout": 10
+          },
+          {
+            "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/single-session.mjs\" prompt",
             "timeout": 10
           }
@@ -111,6 +116,11 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/cut.mjs\" stop",
             "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/keep-going.mjs\" stop",
+            "timeout": 10
           }
         ]
       }
@@ -131,6 +141,11 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/single-session.mjs\" start",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/plugin-updated.mjs\" start",
             "timeout": 10
           }
         ]

@@ -2,6 +2,8 @@
 
 El corte termina un chat en un punto limpio, para que el siguiente empiece desde lo guardado y no desde una conversación larga. Se marca al terminar un paso, o cuando un control te avisa que el contexto pasó los 300 mil tokens. En ese caso termina lo que tienes entre manos (una decisión o un cambio, no el paso entero) y cierra. Llegado el corte, no sigas otro tema.
 
+**No lo anuncies antes de tiempo.** Mientras corra una subagente o falte una respuesta de la persona, no le digas que hay que cerrar ni que escriba `/clear`: sigue con lo que falta, como siempre. El corte se nombra una sola vez, en el mensaje que lo marca. Si te pregunta, dile que se cierra al terminar lo que está en curso.
+
 ## En orden
 
 1. **Avisa tus decisiones,** también las chicas, y que la persona las confirme (ver `ask-and-decide.md`).
@@ -37,7 +39,7 @@ Una o dos frases por tema.
 Lo que ya se probó o se descartó, y por qué.
 
 ## Esperando a la persona
-La cola, en orden: una línea por pendiente, con lo que pide en palabras simples.
+La cola, en orden: una línea por pendiente, con lo que pide en palabras simples. Solo lo que la persona ya puede hacer o responder. Lo que te espera a ti va en «A medias».
 
 ## Próxima sesión
 - **Primer paso:** una acción concreta por cada tema abierto.
@@ -72,7 +74,7 @@ Solo si quedó uno: qué falla, la causa o lo que se descartó, y dónde mirar p
 
 **Qué lleva:** solo lo que hay que **decidir** y todavía no es un tema: de los `[POR DECIDIR]` de las specs, las ideas y, si existe, la hoja de ruta.
 
-**Qué no lleva:** los temas abiertos, que siguen solos y van en «¿Cerrar alguno?»; lo que ya se puede construir, que se construye; ni la cola.
+**Qué no lleva:** los temas abiertos, que siguen solos y van en «¿Cerrar alguno?»; lo que ya se puede construir, que se construye aunque falte decidir el resto de su parte; ni la cola.
 
 **Cómo se reparte:** un cuestionario de hasta 4 preguntas:
 

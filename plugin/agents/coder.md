@@ -1,6 +1,6 @@
 ---
 name: coder
-description: La que programa. Úsala en cada pieza, cuando ya están sus pruebas (las escribe `complementairy:test-writer`). Programa hasta que las pruebas pasan, una tarea a la vez, sin abrirlas ni tocarlas. El encargo nombra la pieza, dónde está el código y el comando de las pruebas. Trabaja en la misma carpeta que la sesión, así que lanza una sola a la vez y no cambies los mismos archivos mientras corre. Corre en segundo plano; si una prueba falla y no puede hacerla pasar sin tocarla, o encuentra una elección que cambia lo que hace el programa, se detiene y devuelve la duda con sus opciones.
+description: La que programa. Úsala en cada pieza, cuando ya están sus pruebas (las escribe `complementairy:test-writer`). Programa hasta que las pruebas pasan, una tarea a la vez, sin abrirlas ni tocarlas. El encargo nombra la pieza, dónde está el código y el comando de las pruebas. Trabaja en la misma carpeta que la sesión, así que el encargo dice qué archivos son suyos: puede haber varias a la vez si no tocan los mismos, y tú tampoco los cambias mientras corre. Corre en segundo plano; si una prueba falla y no puede hacerla pasar sin tocarla, o encuentra una elección que cambia lo que hace el programa, se detiene y devuelve la duda con sus opciones.
 tools: Read, Grep, Glob, Write, Edit, Bash
 omitClaudeMd: true
 reads:

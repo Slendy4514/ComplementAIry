@@ -3,10 +3,15 @@
 ## Cómo es un cuestionario
 
 - Hasta 4 preguntas, y la última es siempre «Comentarios»: dos opciones de «nada» («Nada, sigue» y «Nada por ahora»); lo que quiera decir va en «Other».
+- **Antes de preguntar, busca el tema en las decisiones y las reglas.** Si ya está decidido, aplícalo y di dónde está. Si la persona no entendió, explícalo con un ejemplo; no repitas lo mismo con más opciones técnicas.
+- **Toda pregunta va en el selector,** también un debate, un porqué o lo que solo ella sabe (si programa, si el proyecto es suyo o ajeno, qué quiere lograr): escrita en el mensaje, se pierde entre el texto. Si solo espera sus palabras, va con «Verlo después» y «Explicar mejor», sin sobre, y responde en «Other».
+- Cada pregunta decide una sola cosa. Si hablas de una carpeta, di cuál: su ComplementarIA, el ComplementAIry Vault o el código.
 - La explicación y el selector van **en el mismo turno**. No anuncies un cuestionario sin mostrarlo.
 - Cada pregunta se explica dos veces, con palabras distintas:
   - **en el mensaje:** qué es, un caso inventado, qué falta, por qué ahora, y lo que gana y lo que pierde cada opción;
   - **en el selector:** lo mismo, en corto, en el texto de la pregunta y en la descripción de cada opción. El selector puede tapar el mensaje, así que tiene que entenderse solo.
+- Lo que la persona tiene que ver mientras hace algo (pasos, un enlace, un texto para copiar) va en un mensaje **sin selector**, al final del turno. Si te dice que no ve algo, no se lo repitas junto a otra pregunta.
+- Cada pregunta lleva su título y las cinco cosas del mensaje, siempre. Ni la prisa ni un chat largo las quitan. Unas negritas con una línea por opción no son una explicación.
 - Cada opción dice lo que es, con palabras. Las técnicas se explican por lo que ganan y pierden, con su nombre técnico entre paréntesis.
 - No preguntes con opciones algo interno de cómo está hecha la herramienta: propónlo y avísalo.
 - No pidas un «sí, apruebo» suelto. Nombra cada elección y pide sus palabras.
@@ -48,6 +53,7 @@ Si vas a hacer antes otra pregunta, el borrador se queda apartado: no lo borres 
 | Comentarios | Su encabezado es «Comentarios» |
 | La cola | Sus opciones son justo «Verlo después» y «Explicar mejor» |
 | Confirmar tus decisiones | Selección múltiple, y el encabezado empieza con «Confirmar» |
+| Las palabras que le corregiste | Su encabezado es «Tus palabras», no es de selección múltiple y sus opciones son justo «Ok, así» y «No, cambiar algo» |
 | Retirar | Su encabezado es «Retirar» |
 | Dónde va la bóveda | Su encabezado es «Bóveda», y todavía no hay bóveda |
 
@@ -65,6 +71,8 @@ No escondas una decisión en una de estas para saltarte el sobre.
 
 ### Después de la respuesta
 
+No escribas el resultado de una pregunta hasta leer la respuesta.
+
 - **Eligió una opción:** el control abre el sobre y se lo muestra. Al hablar de él, di qué decía cada opción, no su letra.
 - **Respondió con sus palabras:** otra IA, aparte, juzga si eso decide. Si el sobre sigue cerrado, responde su duda; no digas qué anotaste ni guardes esa decisión. Las de las otras preguntas sí se pueden guardar.
 - **Te pregunta qué elegirías:** no se lo digas; puede pedir que se abra el sobre. Verlo sin decidir deja la pregunta abierta.
@@ -77,7 +85,7 @@ Si eligió distinto de lo que anotaste tú o la otra IA, debátelo siempre, una 
 
 1. qué gana y qué pierde **cada** opción, también la suya;
 2. después, las razones de cada IA, con su mejor argumento, en corto. No basta con decir cuál eligieron;
-3. una pregunta que ponga a prueba su elección, con un caso inventado.
+3. una pregunta que ponga a prueba su elección, con un caso inventado. Va en el selector, con «Verlo después» y «Explicar mejor»: en «Other» dice si se queda con la suya o cambia, y por qué.
 
 Decide ella. Si se queda con lo suyo, no insistas.
 

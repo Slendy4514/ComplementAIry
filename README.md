@@ -32,7 +32,9 @@ Controles, que corren solos:
 
 - `cut`: al cerrar una sesión, comprueba que no queden preguntas abiertas, tareas corriendo ni cambios sin commit.
 - `envelope`: antes de una pregunta con opciones, la IA deja anotada en un sobre cerrado la que elegiría; se abre cuando respondes.
+- `keep-going`: si la IA termina sin nada en marcha, sin una pregunta para ti y sin el corte, la hace seguir una vez.
 - `plan`: al empezar una sesión, le recuerda a la IA por dónde arrancar.
+- `plugin-updated`: si complementAIry cambió de versión, se lo dice a la IA para que te cuente qué cambió y te pregunte antes de adaptar tu proyecto.
 - `reading-lists`: una subagente que tiene lista de lectura solo lee lo que está en ella.
 - `single-session`: frena un segundo chat abierto en la misma carpeta.
 - `way-of-working`: al abrir un chat, le da a la IA la forma de trabajo.

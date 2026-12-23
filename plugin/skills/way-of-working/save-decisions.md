@@ -8,8 +8,8 @@
 ## Los pasos
 
 1. Comprueba que el sobre de esa pregunta esté abierto. Si sigue cerrado, el control no deja guardar la decisión.
-2. Copia las palabras de la persona de su mensaje, sin reescribirlas. Corrige solo la ortografía y la puntuación. Si una corrección puede cambiar el sentido, pregúntale. Si agregas un resumen, va aparte y no las reemplaza.
-3. Muéstrale cómo quedaron antes de guardar.
+2. Copia las palabras de la persona de su mensaje, sin reescribirlas. Corrige solo la ortografía y la puntuación: no quites ni cambies palabras. Si una corrección puede cambiar el sentido, pregúntale. Si agregas un resumen, va aparte y no las reemplaza.
+3. Si corregiste algo, muéstrale cómo quedó antes de guardar, con una pregunta de encabezado «Tus palabras» y las opciones «Ok, así» y «No, cambiar algo»; no lleva sobre. Si no corregiste nada, guarda sin preguntar.
 4. Encárgaselo a `complementairy:housekeeper`, en segundo plano, y sigue con la pregunta siguiente en el mismo turno. El encargo lleva:
    - la ruta completa del archivo de trabajo, el texto tal cual y la sección donde va;
    - de la decisión: sus palabras, lo elegido, las opciones que había, qué eligió cada IA, las huellas de los sobres y el porqué, o que falta;
@@ -73,5 +73,5 @@ No tomes como gusto suyo algo que es de complementAIry, ni al revés.
 - Uno por cambio, apenas está hecho, solo con los archivos de ese cambio, nombrados uno por uno. Nunca `git add -A`.
 - Si un cambio espera algo (un permiso, una prueba que falla), va cuando está listo.
 - No metas cambios que no son tuyos: si hay archivos cambiados por la persona, pregúntale.
-- Publicar (`push`), borrar o instalar se pregunta antes.
+- Publicar (`push`), borrar o instalar se pregunta antes. Antes del primer `push`, comprueba que el destino existe, que es el correcto y qué tiene.
 - En un proyecto ajeno, `complementairy/` está excluida de git y sus notas no van a commit.

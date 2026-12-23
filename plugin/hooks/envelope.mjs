@@ -52,6 +52,9 @@
 // encabezado que empieza con «Confirmar». Lo que decidió la IA ya está a la vista: no lleva sobre. Las que no se
 // marcan vuelven solas, como pendientes de la cola. De una sola opción, pide sobre: sería una decisión.
 //
+// Tus palabras: la pregunta con header «Tus palabras» y solo «Ok, así» y «No, cambiar algo» confirma cómo quedaron las
+// palabras de la persona. No es una decisión: no lleva sobre. Con otras opciones, o de selección múltiple, pide sobre.
+//
 // Apartados: un borrador que se aparta para hacer otra pregunta antes se sella en ese
 // momento con set-aside-envelope.mjs, que anota su huella en sealed/set-aside.json. Al preguntar, cada
 // sección apartada tiene que volver igual: si cambió, se frena la pregunta.
@@ -88,6 +91,18 @@ const RETIRAR = 'Retirar';
 const NINGUNA = 'Ninguna';
 const COMENTARIOS = 'Comentarios';
 
+// Un acento puede llegar como un carácter (á) o como dos (la letra y su tilde): para comparar, todo va en la forma de
+// uno. Las huellas se sacan siempre del texto tal cual, sin pasar por aquí.
+const unaForma = (v) => {
+  if (typeof v === 'string') return v.normalize('NFC');
+  if (Array.isArray(v)) return v.map(unaForma);
+  if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [unaForma(k), unaForma(x)]));
+  return v;
+};
+const preguntasDeLaEntrada = () => unaForma(entrada.tool_input?.questions || []);
+// Con qué clave está este encabezado en el registro de los apartados, que la guarda tal cual se escribió.
+const claveApartada = (registro, header) => Object.keys(registro).find((k) => unaForma(k) === header);
+
 const responder = (objeto) => process.stdout.write(JSON.stringify(objeto));
 const huella = (texto) => createHash('sha256').update(texto).digest('hex').slice(0, 12);
 const lineas = (ruta) =>
@@ -111,7 +126,7 @@ function escribir(ruta, texto) {
 
 const cerrados = () => lineas(pendiente).filter((archivo) => existsSync(archivo));
 // Las preguntas con el sobre abierto y sin respuesta, con sus opciones.
-const vistas = () => (existsSync(vistasRuta) ? JSON.parse(readFileSync(vistasRuta, 'utf8')) : []);
+const vistas = () => (existsSync(vistasRuta) ? unaForma(JSON.parse(readFileSync(vistasRuta, 'utf8'))) : []);
 function guardarVistas(lista) {
   escribir(vistasRuta, JSON.stringify(lista));
 }
@@ -136,11 +151,24 @@ const esCola = (p) => {
 };
 // Una pregunta de confirmar las decisiones de la IA: selección múltiple y encabezado «Confirmar…».
 const esConfirmar = (p) => p.multiSelect === true && /^Confirmar\b/.test((p.header || '').trim());
-// Las preguntas que no llevan sobre: «Retirar», «Comentarios», las de la cola y las de confirmar.
+// La pregunta que confirma las palabras corregidas de la persona: encabezado y opciones exactos, sin selección múltiple.
+const TUS_PALABRAS = 'Tus palabras';
+const OPCIONES_TUS_PALABRAS = ['Ok, así', 'No, cambiar algo'];
+const esTusPalabras = (p) => {
+  const labels = (p.options || []).map((o) => o.label);
+  return (
+    p.header === TUS_PALABRAS &&
+    !p.multiSelect &&
+    labels.length === OPCIONES_TUS_PALABRAS.length &&
+    OPCIONES_TUS_PALABRAS.every((c) => labels.includes(c))
+  );
+};
+// Las preguntas que no llevan sobre: «Retirar», «Comentarios», las de la cola, las de confirmar y «Tus palabras».
 // Tampoco la de dónde va la bóveda, mientras falte: el sobre se guarda en ella, así que todavía no tiene dónde ir.
 const SIN_BOVEDA = faltaLaBoveda();
 const esBoveda = (p) => SIN_BOVEDA && (p.header || '').trim() === 'Bóveda';
-const sinSobre = (p) => esRetirar(p) || p.header === COMENTARIOS || esCola(p) || esConfirmar(p) || esBoveda(p);
+const sinSobre = (p) =>
+  esRetirar(p) || p.header === COMENTARIOS || esCola(p) || esConfirmar(p) || esTusPalabras(p) || esBoveda(p);
 const sinComillas = (texto) => texto.trim().replace(/^[«"“]\s*/, '').replace(/\s*[»"”]$/, '');
 
 function decidir(decision, razon, mensaje) {
@@ -164,14 +192,14 @@ function secciones(texto) {
     .slice(1)
     .map((bloque) => {
       const [titulo, ...resto] = bloque.split('\n');
-      const linea = resto.find((l) => /^(Elegiría|Respuesta esperada):/.test(l.trim())) || '';
-      return { titulo: titulo.trim(), eleccion: linea.replace(/^[^:]*:/, '').trim(), texto: `## ${bloque}` };
+      const linea = resto.map(unaForma).find((l) => /^(Elegiría|Respuesta esperada):/.test(l.trim())) || '';
+      return { titulo: unaForma(titulo.trim()), eleccion: linea.replace(/^[^:]*:/, '').trim(), texto: `## ${bloque}` };
     });
 }
 
 // Las preguntas de un sobre sellado: una; varias en los sobres de antes.
 function preguntasDe(archivo) {
-  if (existsSync(`${archivo}.json`)) return JSON.parse(readFileSync(`${archivo}.json`, 'utf8')).questions || [];
+  if (existsSync(`${archivo}.json`)) return unaForma(JSON.parse(readFileSync(`${archivo}.json`, 'utf8')).questions || []);
   if (!existsSync(archivo)) return [];
   return secciones(readFileSync(archivo, 'utf8')).map((s) => ({ header: s.titulo, options: [] }));
 }
@@ -347,7 +375,7 @@ ${mensaje}
       anotar(veredicto || errores.trim() || `salida ${codigo}`);
       if (codigo !== 0 || !veredicto) return resolver(nada('la custodiadora no respondió'));
       const leer = (palabra) => {
-        const pedidos = [...veredicto.matchAll(new RegExp(`^\\W*${palabra}\\s*:\\s*(.+)$`, 'gim'))].map((m) =>
+        const pedidos = [...unaForma(veredicto).matchAll(new RegExp(`^\\W*${palabra}\\s*:\\s*(.+)$`, 'gim'))].map((m) =>
           sinComillas(m[1]).toLowerCase(),
         );
         return new Set(preguntas.map((p) => p.header).filter((h) => pedidos.includes(h.trim().toLowerCase())));
@@ -379,7 +407,7 @@ function frenaElInicio() {
 }
 
 function prePregunta() {
-  const preguntas = entrada.tool_input?.questions || [];
+  const preguntas = preguntasDeLaEntrada();
 
   for (const p of preguntas) {
     for (const o of p.options || []) {
@@ -408,8 +436,8 @@ function prePregunta() {
     }
   }
 
-  // La pregunta de temas, igual a la armada, no lleva sobre.
-  const normales = esLaDeTemas(raiz, preguntas) ? [] : preguntas.filter((p) => !sinSobre(p));
+  // La pregunta de temas, igual a la armada, no lleva sobre. Se compara tal cual llegó, como en plan.mjs.
+  const normales = esLaDeTemas(raiz, entrada.tool_input?.questions || []) ? [] : preguntas.filter((p) => !sinSobre(p));
   if (!normales.length) {
     // Primero lo propio: si esto falla, la pregunta no sale y no queda anotada como que salió.
     escribir(ultimo, '');
@@ -421,7 +449,7 @@ function prePregunta() {
   }
   const partes = secciones(readFileSync(nuevo, 'utf8'));
   if (partes.length !== normales.length) {
-    const sinContar = normales.length < preguntas.length ? ` (sin contar «${RETIRAR}», «${COMENTARIOS}», las de la cola ni las de confirmar)` : '';
+    const sinContar = normales.length < preguntas.length ? ` (sin contar «${RETIRAR}», «${COMENTARIOS}», «${TUS_PALABRAS}», las de la cola ni las de confirmar)` : '';
     return frenarPregunta(`el sobre tiene ${partes.length} secciones y la pregunta trae ${normales.length}${sinContar}.`);
   }
   for (const [i, p] of normales.entries()) {
@@ -434,7 +462,8 @@ function prePregunta() {
     if (!nombra) {
       return frenarPregunta(`en "${p.header}", el sobre no nombra ninguna opción con su texto exacto.`);
     }
-    const apartada = apartados()[p.header];
+    const guardados = apartados();
+    const apartada = guardados[claveApartada(guardados, p.header)];
     if (apartada && huella(parte.texto.trim()) !== apartada) {
       return frenarPregunta(
         `el borrador de "${p.header}" se apartó sellado con la huella del sobre ${apartada}, y el que vuelve no es el mismo.`,
@@ -445,8 +474,9 @@ function prePregunta() {
 
   // Las apartadas que vuelven iguales: se avisan y salen del registro.
   const registro = apartados();
-  const devueltas = normales.filter((p) => p.header in registro).map((p) => `«${p.header}» (apartada con la huella ${registro[p.header]}, la misma)`);
-  for (const p of normales) delete registro[p.header];
+  const claves = normales.map((p) => claveApartada(registro, p.header)).filter((k) => k !== undefined);
+  const devueltas = claves.map((k) => `«${unaForma(k)}» (apartada con la huella ${registro[k]}, la misma)`);
+  for (const k of claves) delete registro[k];
   if (devueltas.length) escribir(apartadosRuta, JSON.stringify(registro));
 
   // Un sobre por pregunta, cada uno con su huella.
@@ -482,7 +512,7 @@ function prePregunta() {
 function respuestas() {
   for (const fuente of [entrada.tool_response, entrada.tool_input]) {
     if (fuente && typeof fuente === 'object' && fuente.answers && typeof fuente.answers === 'object') {
-      return fuente.answers;
+      return unaForma(fuente.answers);
     }
   }
   return null;
@@ -495,7 +525,7 @@ async function postPregunta() {
   // La respuesta llegó por el selector. Sin sobres en last, no hay nada que sacar (ni carpeta que crear).
   if (archivos.length) escribir(sinRespuesta, lineas(sinRespuesta).filter((a) => !archivos.includes(a)).join('\n'));
 
-  const preguntas = entrada.tool_input?.questions || [];
+  const preguntas = preguntasDeLaEntrada();
   const dadas = respuestas();
   const partes = [];
 
@@ -563,7 +593,7 @@ function falloPregunta() {
   if (!archivos.length) return;
   // Solo si es la pregunta de esos sobres: una pregunta frenada antes de mostrarse no tiene sobre.
   const guardadas = JSON.stringify(archivos.flatMap(preguntasDe));
-  const esta = JSON.stringify((entrada.tool_input?.questions || []).filter((p) => !sinSobre(p)));
+  const esta = JSON.stringify(preguntasDeLaEntrada().filter((p) => !sinSobre(p)));
   const sinAvisar = lineas(sinRespuesta);
   if (!archivos.every((a) => sinAvisar.includes(a)) || guardadas !== esta) return;
   escribir(sinRespuesta, sinAvisar.filter((a) => !archivos.includes(a)).join('\n'));
@@ -617,14 +647,57 @@ async function pedido() {
   mostrar('UserPromptSubmit', partes);
 }
 
+// La ruta que empieza en esta posición de un comando, como la arma la terminal: sin sus comillas ni sus barras de
+// escape. Si el > ya venía entre comillas (bash -c "…"), la que las cierra termina la ruta.
+function rutaDesde(comando, desde, afuera) {
+  let ruta = '';
+  let comilla = '';
+  for (let i = desde; i < comando.length; i++) {
+    const c = comando[i];
+    if (c === '\n' || c === afuera) break;
+    if (c === '\\' && comilla !== "'") {
+      i++;
+      if (i < comando.length && comando[i] !== '\n') ruta += comando[i];
+    } else if (c === comilla) comilla = '';
+    else if (comilla) ruta += c;
+    else if (c === '"' || c === "'") comilla = c;
+    else if (/[\s;&|<>]/.test(c)) break;
+    else ruta += c;
+  }
+  return ruta;
+}
+
+// Adónde escriben las redirecciones de un comando: la ruta después de cada >, >> o >|.
+function destinos(comando) {
+  const rutas = [];
+  let comilla = '';
+  for (let i = 0; i < comando.length; i++) {
+    const c = comando[i];
+    if (c === '\\' && comilla !== "'") i++;
+    else if (comilla ? c === comilla : c === '"' || c === "'") comilla = comilla ? '' : c;
+    else if (c === '>') {
+      const antes = comando.slice(i).match(/^>[>|&]?([ \t]|\\\n)*/)[0].length;
+      rutas.push(rutaDesde(comando, i + antes, comilla));
+    }
+  }
+  return rutas;
+}
+
 // Si la IA va a escribir en el registro de decisiones: decisions.md o una nota de decisions/, también
-// dentro de decisions/notes/ (cada carpeta guarda su aviso y sus notas). Con Bash es una
-// aproximación: redirección, edición en el lugar o un script que escribe.
+// dentro de decisions/notes/ (cada carpeta guarda su aviso y sus notas). Entre complementairy/ y decisions puede
+// ir la carpeta de la app, una sola, con espacios, acentos o puntos en el nombre. Con Bash es una
+// aproximación: redirección (>, >> o >|; la ruta suelta, con sus espacios escapados, o entre comillas, entera o una
+// parte), edición en el lugar o un script que escribe.
 function guardaDecision(herramienta, blanco) {
-  if (herramienta !== 'Bash') return /complementairy\/decisions(\.md|\/(notes\/)?[^/]+\.md)$/.test(blanco);
-  if (!/decisions(\.md|\/)/.test(blanco)) return false;
+  if (herramienta !== 'Bash') {
+    return /complementairy\/((?!\.\.?\/)[^/]+\/)?decisions(\.md|\/(notes\/)?[^/]+\.md)$/.test(blanco);
+  }
+  const registro = /decisions(\.md|\/)/;
+  if (destinos(blanco).some((ruta) => registro.test(ruta))) return true;
+  if (!registro.test(blanco.replace(/["'\\]/g, ''))) return false;
   return (
-    />>?\s*\S*decisions(\.md|\/\S*)/.test(blanco) ||
+    />[>|]?\s*(\\ |\S)*decisions(\.md|\/\S*)/.test(blanco) ||
+    />[>|]?\s*(["'])((?!\1).)*decisions(\.md|\/)/.test(blanco) ||
     /\b(sed|perl)\s+(-\S+\s+)*-i/.test(blanco) ||
     /\btee\b/.test(blanco) ||
     /(\.write\(|writeFileSync|appendFileSync|open\([^)]*['"][wa])/.test(blanco)
@@ -642,7 +715,8 @@ function textoNuevo(herramienta, datos) {
 
 // Las preguntas con el sobre cerrado que nombra este texto: su encabezado o una de sus opciones,
 // entre comillas.
-function preguntasNombradas(texto) {
+function preguntasNombradas(escrito) {
+  const texto = unaForma(escrito);
   const citas = (t) => [`«${t}»`, `"${t}"`, `“${t}”`];
   return cerrados()
     .flatMap(preguntasDe)
@@ -669,16 +743,17 @@ function formas(herramienta, blanco) {
 // IA las corre desde la terminal. Con lo demás, cuenta cualquier archivo suyo.
 function tocaElPlugin(herramienta, blanco) {
   if (!dentroDelPlugin()) return false;
-  if (herramienta !== 'Bash') return carpetasDelPlugin().some((c) => blanco.startsWith(`${c}/`));
+  const carpetas = unaForma(carpetasDelPlugin());
+  if (herramienta !== 'Bash') return carpetas.some((c) => blanco.startsWith(`${c}/`));
   return (
-    carpetasDelPlugin().some((c) => blanco.includes(`${c}/hooks`) || blanco.includes(`${c}/.claude-plugin`)) ||
+    carpetas.some((c) => blanco.includes(`${c}/hooks`) || blanco.includes(`${c}/.claude-plugin`)) ||
     /CLAUDE_PLUGIN_ROOT\}?["']?\/(hooks|\.claude-plugin)/.test(blanco)
   );
 }
 
 function proteger() {
   const { tool_name: herramienta, tool_input: datos = {} } = entrada;
-  const blanco = herramienta === 'Bash' ? datos.command || '' : datos.file_path || datos.notebook_path || '';
+  const blanco = unaForma(herramienta === 'Bash' ? datos.command || '' : datos.file_path || datos.notebook_path || '');
   const rutas = formas(herramienta, blanco);
 
   if (rutas.some((r) => r.includes('.envelopes/sealed'))) {
